@@ -1,0 +1,19 @@
+meta {
+  name: Health Check
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/tags
+  body: none
+  auth: none
+}
+
+docs {
+  # Health Check
+  
+  Simple health check to verify Ollama is running and list available models.
+  
+  Expected response: List of installed models with their details.
+}

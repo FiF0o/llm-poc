@@ -1,0 +1,9 @@
+{
+  "cline.apiProvider": "openai-compatible",
+  "cline.openaiCompatible.baseUrl": "http://localhost:11435/v1",
+  "cline.openaiCompatible.apiKey": "ollama",
+  "cline.openaiCompatible.modelId": "llama3.2:3b-8k",
+  "cline.maxTokens": 4096,
+  "cline.temperature": 0.7,
+  "cline.systemMessage": "You are a helpful AI coding assistant running locally via Ollama. You have access to the user's codebase and can help with coding tasks, explanations, and improvements."
+}

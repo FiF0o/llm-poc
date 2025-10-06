@@ -1,0 +1,35 @@
+{
+    "name": "local-llm-ollama",
+    "version": "1.0.0",
+    "description": "Local LLM setup with Ollama and Docker",
+    "scripts": {
+        "start": "docker-compose up -d && echo '🚀 Services starting... Web UI will be available at http://localhost:3000'",
+        "stop": "docker-compose down",
+        "setup-model": "docker-compose exec ollama ollama pull llama3.2:3b && echo '✅ Model llama3.2:3b ready!'",
+        "test-api": "node scripts/test-api.js",
+        "test-chat": "docker-compose exec ollama ollama run llama3.2:3b",
+        "open-ui": "open http://localhost:3000 || echo 'Open http://localhost:3000 in your browser'",
+        "logs": "docker-compose logs -f ollama",
+        "status": "docker-compose ps",
+        "clean": "docker-compose down -v && docker system prune -f",
+        "models": "docker-compose exec ollama ollama list",
+        "pull-phi3": "docker-compose exec ollama ollama pull phi3:mini",
+        "pull-qwen": "docker-compose exec ollama ollama pull qwen2.5:7b",
+        "health": "node scripts/health-check.js",
+        "analyze": "node code-analyzer.js",
+        "analyze-security": "node code-analyzer.js",
+        "analyze-refactor": "node code-analyzer.js"
+    },
+    "keywords": [
+        "llm",
+        "ollama",
+        "docker",
+        "ai",
+        "local"
+    ],
+    "author": "",
+    "license": "MIT",
+    "devDependencies": {
+        "node-fetch": "3.3.2"
+    }
+}

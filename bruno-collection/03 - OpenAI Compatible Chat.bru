@@ -1,0 +1,57 @@
+meta {
+  name: OpenAI Compatible Chat
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/v1/chat/completions
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "model": "{{model}}",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What are the main benefits of running LLMs locally? Give me 3 key points."
+      }
+    ]
+  }
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Has choices array", function() {
+    expect(res.getBody().choices).to.be.an('array');
+    expect(res.getBody().choices.length).to.be.greaterThan(0);
+  });
+  
+  test("First choice has message", function() {
+    const firstChoice = res.getBody().choices[0];
+    expect(firstChoice.message).to.be.an('object');
+    expect(firstChoice.message.content).to.be.a('string');
+    expect(firstChoice.message.role).to.equal('assistant');
+  });
+  
+  test("Has usage statistics", function() {
+    expect(res.getBody().usage).to.be.an('object');
+  });
+}
+
+docs {
+  # OpenAI Compatible Chat API
+  
+  Tests the OpenAI-compatible endpoint that many tools expect.
+  
+  This endpoint is useful for:
+  - Drop-in replacement for OpenAI API
+  - Integration with existing tools
+  - Chat-based interactions
+  - Multi-turn conversations
+}

@@ -1,0 +1,48 @@
+meta {
+  name: Model Comparison - Phi3
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/generate
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "model": "{{altModel}}",
+    "prompt": "Explain the difference between machine learning and artificial intelligence in simple terms.",
+    "stream": false
+  }
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Uses correct model", function() {
+    expect(res.getBody().model).to.equal("phi3:mini");
+  });
+  
+  test("Response mentions both ML and AI", function() {
+    const response = res.getBody().response.toLowerCase();
+    expect(response).to.include('machine learning');
+    expect(response).to.satisfy(function(text) {
+      return text.includes('artificial intelligence') || text.includes('ai');
+    });
+  });
+}
+
+docs {
+  # Model Comparison
+  
+  Same prompt sent to different models to compare:
+  - Response quality
+  - Response speed
+  - Different perspectives on the same question
+  
+  Run this alongside "Simple Generate" to compare Llama vs Phi3 responses.
+}

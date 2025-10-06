@@ -1,0 +1,50 @@
+meta {
+  name: Simple Generate
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/generate
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "model": "{{model}}",
+    "prompt": "What is Next.js",
+    "stream": false
+  }
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response contains model info", function() {
+    expect(res.getBody().model).to.equal("llama3.2:3b");
+  });
+  
+  test("Response is complete", function() {
+    expect(res.getBody().done).to.equal(true);
+  });
+  
+  test("Has response text", function() {
+    expect(res.getBody().response).to.be.a('string');
+    expect(res.getBody().response.length).to.be.greaterThan(0);
+  });
+}
+
+docs {
+  # Simple Generate Test
+  
+  Basic test using Ollama's native `/api/generate` endpoint.
+  
+  This test:
+  - Sends a simple prompt to the model
+  - Expects a non-streaming response
+  - Validates the response structure
+  - Checks that we get actual text back
+}

@@ -1,0 +1,52 @@
+meta {
+  name: Code Analysis
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/generate
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "model": "{{model}}",
+    "prompt": "Analyze this JavaScript function and explain what it does:\n\n```javascript\nfunction fibonacci(n) {\n  if (n <= 1) return n;\n  return fibonacci(n - 1) + fibonacci(n - 2);\n}\n```\n\nProvide:\n1. What the function does\n2. Time complexity\n3. One improvement suggestion",
+    "stream": false
+  }
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("Response mentions fibonacci", function() {
+    const response = res.getBody().response.toLowerCase();
+    expect(response).to.include('fibonacci');
+  });
+  
+  test("Response mentions complexity or performance", function() {
+    const response = res.getBody().response.toLowerCase();
+    expect(response).to.satisfy(function(text) {
+      return text.includes('complexity') || 
+             text.includes('performance') || 
+             text.includes('exponential') ||
+             text.includes('recursive');
+    });
+  });
+}
+
+docs {
+  # Code Analysis Test
+  
+  Tests the model's ability to analyze code, which is useful for:
+  - Code reviews
+  - Understanding legacy code
+  - Learning programming concepts
+  - Getting optimization suggestions
+  
+  This specific test analyzes a simple recursive Fibonacci function.
+}

@@ -1,0 +1,4 @@
+USER=admin
+PASSWORD=admin
+EMAIL=admin@admin.com
+OPEN_AI_API_KEY=ollama

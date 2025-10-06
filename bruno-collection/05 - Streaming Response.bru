@@ -1,0 +1,32 @@
+meta {
+  name: Streaming Response
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/generate
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "model": "{{model}}",
+    "prompt": "What is Next.js",
+    "stream": true
+  }
+}
+
+docs {
+  # Streaming Response Test
+  
+  Tests the streaming capability where tokens are sent as they're generated.
+  
+  Benefits of streaming:
+  - Better user experience (see response as it's generated)
+  - Appears faster even though total time is the same
+  - Can start processing partial responses
+  
+  Note: Bruno will show the raw streaming response format with multiple JSON objects.
+}

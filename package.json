@@ -18,7 +18,11 @@
         "health": "node scripts/health-check.js",
         "analyze": "node code-analyzer.js",
         "analyze-security": "node code-analyzer.js",
-        "analyze-refactor": "node code-analyzer.js"
+        "analyze-refactor": "node code-analyzer.js",
+        "ollama:serve": "OLLAMA_CONTEXT_LENGTH=32768 ollama serve",
+        "ollama:serve-8k": "OLLAMA_CONTEXT_LENGTH=8192 ollama serve",
+        "ollama:serve-16k": "OLLAMA_CONTEXT_LENGTH=16384 ollama serve",
+        "ollama:list": "ollama list"
     },
     "keywords": [
         "llm",

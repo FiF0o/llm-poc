@@ -1,4 +1,12 @@
+# Docker
+
 USER=admin
 PASSWORD=admin
 EMAIL=admin@admin.com
+
+# Cline
 OPEN_AI_API_KEY=ollama
+
+# Ollama & models
+OLLAMA_CONTEXT_LENGTH=32768
+
